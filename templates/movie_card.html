@@ -1,0 +1,19 @@
+<div class="card-wrapper">
+  <a href="{{ url_for('get_full_details', title=media['title'], imdb_id=media['imdb_id']) }}" class="cards-link">
+    <div class="cards">
+      <img src="{{ media['poster'] }}" alt="{{ media['title'] }} poster">
+      <div class="card-info">
+        <h4>{{ media['title'] }}</h4>
+        <div class="card-meta">
+          <span>{{ media['year'] }}</span>
+          <span>{{ media['type'] | capitalize }}</span>
+        </div>
+      </div>
+    </div>
+  </a>
+  <div class="card-overlay">
+    <button class="btn-watchlist" type="button" onclick="openWatchlistModal(event, '{{ media['imdb_id'] }}')">
+      + Watchlist
+    </button>
+  </div>
+</div>

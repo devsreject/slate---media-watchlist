@@ -1,0 +1,93 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    background: #1c1c1e;
+    color: #e8e8e8;
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2.5rem;
+}
+
+.brand {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem;
+    letter-spacing: 0.02em;
+    color: #fff;
+}
+
+.brand span { color: #ebebf0; }
+
+.tagline {
+    font-size: 0.85rem;
+    color: #666;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: -2rem;
+}
+
+.choices {
+    display: flex;
+    gap: 1rem;
+}
+
+.btn {
+    display: inline-block;
+    padding: 0.7rem 2rem;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background: #ebebf0;
+    color: #1c1c1e;
+    border: 1px solid #ebebf0;
+}
+
+.btn-primary:hover { background: #c7c7cc; border-color: #c7c7cc; }
+
+.btn-ghost {
+    background: transparent;
+    color: #e8e8e8;
+    border: 1px solid #333;
+}
+
+.btn-ghost:hover { border-color: #666; }
+
+
+@media (max-width: 480px) {
+    .card {
+        padding: 0 1.5rem;
+        gap: 2rem;
+    }
+
+    .brand {
+        font-size: 1.7rem;
+    }
+
+    .choices {
+        flex-direction: column;
+        width: 100%;
+        max-width: 280px;
+    }
+
+    .btn {
+        width: 100%;
+        text-align: center;
+    }
+}

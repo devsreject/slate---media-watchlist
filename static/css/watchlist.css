@@ -1,0 +1,102 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500&display=swap');
+
+.watchlist-page {
+    padding: 2.5rem 3rem;
+}
+
+.watchlist-heading {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.8rem;
+    font-weight: 400;
+    color: #fff;
+    margin: 0 0 2rem;
+}
+
+.watchlist-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1.25rem;
+}
+
+.watchlist-card {
+    position: relative;
+    background: #181818;
+    border: 1px solid #2c2c2e;
+    border-radius: 8px;
+    padding: 1.5rem 1.25rem;
+    text-decoration: none;
+    color: #e8e8e8;
+    display: block;
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.watchlist-card:hover {
+    border-color: #333;
+    transform: translateY(-2px);
+}
+
+.watchlist-name {
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #e8e8e8;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding-right: 1.5rem;
+}
+
+.watchlist-label {
+    font-size: 0.75rem;
+    color: #555;
+    margin-top: 0.4rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.btn-delete {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    background: none;
+    border: none;
+    color: #444;
+    cursor: pointer;
+    padding: 0.25rem;
+    border-radius: 4px;
+    opacity: 0;
+    transition: opacity 0.2s, color 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.watchlist-card:hover .btn-delete {
+    opacity: 1;
+}
+
+.btn-delete:hover {
+    color: #ebebf0;
+}
+
+
+@media (min-width: 768px) and (max-width: 1023px) {
+    .watchlist-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 767px) {
+    .watchlist-page {
+        padding: 1.5rem 1rem;
+    }
+
+    .watchlist-grid {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+    }
+
+    .btn-delete {
+        opacity: 1;
+    }
+}

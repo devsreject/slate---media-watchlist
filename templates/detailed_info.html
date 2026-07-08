@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}{{ media_detail.title }}{% endblock title %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/detailed_info.css') }}">
+
+<div class="detail-body">
+  <img src="{{ media_detail.poster }}" alt="{{ media_detail.title }} poster" class="detail-poster">
+
+  <div class="detail-right">
+    <h1 class="detail-title">{{ media_detail.title }}</h1>
+
+    <div class="detail-meta">
+      <span>{{ media_detail.year }}</span>
+      <span>{{ media_detail.type | capitalize }}</span>
+    </div>
+
+    <div class="detail-genres">
+      {% for genre in media_detail.genre.split(',') %}
+        <span class="genre-pill">{{ genre.strip() }}</span>
+      {% endfor %}
+    </div>
+
+    <p class="detail-plot">{{ media_detail.plot }}</p>
+
+    <div class="detail-ratings">
+      {% if media_detail.metascore != 'N/A' %}
+        <div class="rating-badge">
+          <img src="/static/assets/metacritic_logo.svg" class="icons" alt="Metacritic" height="25" width="25">
+          {{ media_detail.metascore }}/100
+        </div>
+      {% endif %}
+      {% if media_detail.imdb_rating != 'N/A' %}
+        <div class="rating-badge">
+          <img src="/static/assets/imdb_logo.svg" class="icons" alt="IMDb" height="34" width="32">
+          {{ media_detail.imdb_rating }}/10
+        </div>
+      {% endif %}
+    </div>
+
+    <button type="button" class="btn-watchlist-detail" onclick="openWatchlistModal('{{ media_detail.imdb_id }}')">
+      + Add to Watchlist
+    </button>
+  </div>
+</div>
+
+<div id="watchlist-modal">
+  <div class="modal-box">
+    <button type="button" class="modal-close" onclick="closeModal()">✕</button>
+    <h3>Add to Watchlist</h3>
+    <div id="watchlist-options"></div>
+    <div id="create-watchlist-form">
+      <div>
+        <input type="text" id="new-watchlist-name" placeholder="Watchlist name" autocomplete="off">
+        <button type="button" class="modal-btn-inline" onclick="createAndAdd()">Add</button>
+      </div>
+    </div>
+    <button type="button" class="modal-btn modal-btn-ghost" onclick="toggleCreateForm()">+ Create Watchlist</button>
+    <button type="button" class="modal-btn modal-btn-primary" onclick="saveChanges()">Done</button>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/detailed_info.js') }}"></script>
+
+{% endblock content %}

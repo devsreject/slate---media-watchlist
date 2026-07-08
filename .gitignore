@@ -1,0 +1,8 @@
+notes.txt
+.env
+env/
+schema.txt
+movies.py
+instance/
+__pycache__/
+.vscode/

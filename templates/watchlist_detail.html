@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}{{ watchlist.watchlist_name }}{% endblock title %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/watchlist_detail.css') }}">
+
+<div class="watchlist-detail-page">
+  <a href="{{ url_for('watchlists') }}" class="back-link">← Back to My Watchlists</a>
+
+  <h1 class="watchlist-detail-heading">{{ watchlist.watchlist_name }}</h1>
+
+  {% if media_list %}
+
+  <div class="filter-bar">
+    <div class="filter-type">
+      <button class="filter-btn active" data-type="all">All</button>
+      <button class="filter-btn" data-type="movie">Movies</button>
+      <button class="filter-btn" data-type="series">Series</button>
+    </div>
+
+    <div class="filter-genre">
+      <select id="genre-select">
+        <option value="all">All Genres</option>
+        {% set all_genres = [] %}
+        {% for media in media_list %}
+          {% for genre in media.genres %}
+            {% if genre.genre_name not in all_genres %}
+              {% set _ = all_genres.append(genre.genre_name) %}
+            {% endif %}
+          {% endfor %}
+        {% endfor %}
+        {% for genre_name in all_genres | sort %}
+          <option value="{{ genre_name }}">{{ genre_name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+  </div>
+
+  <div class="media-grid" id="media-grid">
+    {% for media in media_list %}
+    <div class="media-card-wrapper"
+         data-type="{{ media.type }}"
+         data-genres="{{ media.genres | map(attribute='genre_name') | join(',') }}">
+
+      <a href="{{ url_for('get_full_details', title=media.title, imdb_id=media.imdb_id) }}" class="media-card">
+        <img src="{{ media.poster_url }}" alt="{{ media.title }}">
+        <div class="media-card-info">
+          <h4>{{ media.title }}</h4>
+          <div class="media-card-meta">
+            <span>{{ media.release_date }}</span>
+            <span>{{ media.type | capitalize }}</span>
+          </div>
+        </div>
+      </a>
+
+      <div class="btn-remove">
+        <button type="button" onclick="removeMedia({{ media.media_id }})">
+          <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="3 6 5 6 21 6"/>
+            <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+            <path d="M10 11v6"/>
+            <path d="M14 11v6"/>
+            <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
+          </svg>
+          <span>Remove</span>
+        </button>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  {% else %}
+  <p class="empty-state">No movies in this watchlist yet.</p>
+  {% endif %}
+</div>
+
+<script>
+  const WATCHLIST_ID = {{ watchlist.watchlist_id }};
+</script>
+<script src="{{ url_for('static', filename='js/watchlist_detail.js') }}"></script>
+
+{% endblock content %}

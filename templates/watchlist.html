@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}My Watchlist{% endblock title %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/watchlist.css') }}">
+
+<div class="watchlist-page">
+  <h1 class="watchlist-heading">My Watchlists</h1>
+  <div class="watchlist-grid">
+    {% for watchlist in user_watchlist %}
+    <div class="watchlist-card-wrapper">
+      <a href="{{ url_for('get_watchlist', watchlist_id=watchlist.watchlist_id, watchlist_name=watchlist.watchlist_name) }}" class="watchlist-card">
+        <div class="watchlist-name">{{ watchlist.watchlist_name }}</div>
+        <div class="watchlist-label">Watchlist</div>
+        <button class="btn-delete" onclick="event.preventDefault(); deleteWatchlist({{ watchlist.watchlist_id }})">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="3 6 5 6 21 6"/>
+            <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+            <path d="M10 11v6"/>
+            <path d="M14 11v6"/>
+            <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
+          </svg>
+        </button>
+      </a>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/watchlist.js') }}"></script>
+
+{% endblock content %}

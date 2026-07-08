@@ -1,0 +1,165 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    background: #1c1c1e;
+    color: #e8e8e8;
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+}
+
+header {
+    border-bottom: 1px solid #2c2c2e;
+    padding: 0 2rem;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    background: #1c1c1e;
+    z-index: 100;
+}
+
+nav {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.nav-top {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    justify-content: space-between;
+}
+
+.nav-brand {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.4rem;
+    color: #fff;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.nav-brand span { color: #ebebf0; }
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.nav-links a {
+    font-size: 0.85rem;
+    color: #888;
+    text-decoration: none;
+    transition: color 0.15s;
+    white-space: nowrap;
+}
+
+.nav-links a:hover { color: #e8e8e8; }
+
+.nav-links .nav-cta {
+    color: #ebebf0;
+    font-weight: 500;
+}
+
+.nav-links .nav-cta:hover { color: #c43232; }
+
+.nav-search {
+    display: flex;
+    align-items: center;
+    width: 480px;
+    background: #181818;
+    border: 1px solid #3a3a3c;
+    border-radius: 4px;
+    overflow: hidden;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.nav-search:focus-within {
+    border-color: #ebebf0;
+    box-shadow: 0 0 0 3px rgba(235, 235, 240, 0.12);
+}
+
+.nav-search input[type="search"] {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #e8e8e8;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.88rem;
+    padding: 0.55rem 0.9rem;
+}
+
+.nav-search input[type="search"]::placeholder { color: #555; }
+
+.nav-search button {
+    background: transparent;
+    border: none;
+    border-left: 1px solid #3a3a3c;
+    color: #888;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.82rem;
+    padding: 0.55rem 0.9rem;
+    cursor: pointer;
+    transition: color 0.15s;
+    white-space: nowrap;
+}
+
+.nav-search button:hover { color: #e8e8e8; }
+
+@media (max-width: 767px) {
+    header {
+        height: auto;
+        padding: 0.75rem 1rem;
+    }
+
+    nav {
+        position: static;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.75rem;
+    }
+
+    .nav-search {
+        position: static;
+        transform: none;
+        width: 100%;
+    }
+
+    .nav-links {
+        gap: 1rem;
+    }
+
+    .nav-links a {
+        font-size: 0.8rem;
+    }
+}
+
+
+@media (min-width: 768px) and (max-width: 1023px) {
+    header {
+        padding: 0 1.5rem;
+    }
+
+    .nav-search {
+        width: 360px;
+    }
+
+    .nav-links {
+        gap: 1rem;
+    }
+
+    .nav-links a {
+        font-size: 0.82rem;
+    }
+}

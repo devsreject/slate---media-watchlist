@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Watchlist{% endblock title %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="nav-top">
+                <a href="/" class="nav-brand">slate<span>.</span></a>
+                <div class="nav-links">
+                    <a href="/mywatchlist">My Watchlists</a>
+                    {% if current_user.is_authenticated %}
+                    <a href="{{ url_for('logout') }}" class="nav-cta">Logout</a>
+                    {% else %}
+                    <a href="{{ url_for('registration') }}" class="nav-cta">Register</a>
+                    {% endif %}
+                </div>
+            </div>
+
+            <form action="/search" method="get" class="nav-search">
+                <input type="search" id="search" name="search_bar" placeholder="Search movies, shows…">
+                <button type="submit">Search</button>
+            </form>
+        </nav>
+    </header>
+
+    
+
+    {% block content %}
+    {% endblock content %}
+</body>
+</html>

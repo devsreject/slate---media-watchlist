@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Homepage{% endblock title %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/movie_card.css') }}">
+
+<div class="search-results">
+  {% if search_results %}
+  <div class="results-grid">
+    {% for media in search_results %}
+      {% include "movie_card.html" %}
+    {% endfor %}
+  </div>
+
+  <div class="pagination">
+    {% if page > 1 %}
+      <a href="/search?search_bar={{ title }}&page={{ page - 1 }}" class="page-btn">←</a>
+      <a href="/search?search_bar={{ title }}&page={{ page - 1 }}" class="page-btn">{{ page - 1 }}</a>
+    {% endif %}
+
+    <span class="page-btn active">{{ page }}</span>
+
+    <a href="/search?search_bar={{ title }}&page={{ page + 1 }}" class="page-btn">{{ page + 1 }}</a>
+    <a href="/search?search_bar={{ title }}&page={{ page + 1 }}" class="page-btn">→</a>
+  </div>
+
+  {% endif %}
+</div>
+
+<div id="watchlist-modal">
+  <div class="modal-box">
+    <button type="button" class="modal-close" onclick="closeModal()">✕</button>
+    <h3>Add to Watchlist</h3>
+    <div id="watchlist-options"></div>
+
+    <div id="create-watchlist-form">
+      <div>
+        <input type="text" id="new-watchlist-name" placeholder="Watchlist name">
+        <button type="button" class="modal-btn-inline" onclick="createAndAdd()">Add</button>
+      </div>
+    </div>
+
+    <button type="button" class="modal-btn modal-btn-ghost" onclick="toggleCreateForm()">+ Create Watchlist</button>
+    <button type="button" class="modal-btn modal-btn-primary" onclick="saveChanges()">Done</button>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/index.js') }}"></script>
+
+{% endblock content %}
